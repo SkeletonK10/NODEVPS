@@ -1,0 +1,13 @@
+#!/bin/bash
+
+# One-time setup after cloning: keep local edits to the scratch files out of git.
+cd "$(dirname "${BASH_SOURCE[0]}")/.." || exit 1
+
+FILES=(a.cpp a.py input.txt output.txt)
+
+# Clear the old assume-unchanged flag (if any) and use skip-worktree instead
+git update-index --no-assume-unchanged "${FILES[@]}" &&
+  git update-index --skip-worktree "${FILES[@]}" || exit 1
+
+echo "skip-worktree set on: ${FILES[*]}"
+echo "To undo: git update-index --no-skip-worktree ${FILES[*]}"

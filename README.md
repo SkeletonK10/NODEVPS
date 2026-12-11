@@ -4,8 +4,10 @@ A project to utilize my Problem Solving
 
 ### Initialization
 
+Run once after cloning, so local edits to `a.cpp`, `a.py`, `input.txt` and `output.txt` stay out of git:
+
 ```
-git update-index --assume-unchanged a.cpp input.txt output.txt
+./scripts/init
 ```
 
 ### Example Usage of `ex.sh`
