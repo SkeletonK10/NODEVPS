@@ -1,0 +1,5 @@
+n=int(input())
+l=map(int, input().split())
+t,p=map(int, input().split())
+print(sum(map(lambda x: (x-1)//t+1, l)))
+print(n//p, n%p)
