@@ -8,4 +8,9 @@
   "terminal.integrated.env.osx": {
     "PATH": "${workspaceFolder}/scripts:${env:PATH}"
   },
+  // clangd: stop auto-inserting #include on completion.
+  // On macOS it inserts libc++ internals like <__algorithm/sort.h>, which don't exist on the judge (GCC).
+  "clangd.arguments": [
+    "--header-insertion=never"
+  ],
 }

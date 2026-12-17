@@ -16,8 +16,19 @@ if [ "$LANGUAGE" = "cpp" ]; then
     exit 1
   fi
 
+  # Remove platform-internal headers that editors auto-insert on macOS
+  # (e.g. <__algorithm/sort.h>, <sys/_types/_size_t.h>, <_stdio.h>).
+  # They don't exist on the judge's GCC and cause compile errors on submission.
+  INTERNAL_INCLUDE='^[[:space:]]*#[[:space:]]*include[[:space:]]*[<"]([^>"]*/)?_'
+  if grep -Eq "$INTERNAL_INCLUDE" a.cpp; then
+    echo "Removed internal headers from a.cpp:" >&2
+    grep -En "$INTERNAL_INCLUDE" a.cpp >&2
+    grep -Ev "$INTERNAL_INCLUDE" a.cpp > a.cpp.tmp && cat a.cpp.tmp > a.cpp
+    rm -f a.cpp.tmp
+  fi
+
   # Compile the source file
-  g++ -o a.exe -std=c++20 a.cpp
+  g++ -o a.exe -std=c++20 a.cpp || exit 1
 
   # Execute the compiled program with input and output redirection
   ./a.exe < input.txt > output.txt
